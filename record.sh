@@ -69,6 +69,32 @@ if [ "$ACTION" = "record-area" ]; then
     FLAGS+=(-g "$GEOM")
 fi
 
+# Full-screen capture: on multi-monitor setups wf-recorder prompts for an output
+# when none is given, which fails silently when launched without a terminal.
+# Resolve the target monitor so recording starts immediately.
+if [ "$ACTION" = "record-screen" ]; then
+    OUTPUT=""
+    if command -v hyprctl >/dev/null 2>&1; then
+        if command -v jq >/dev/null 2>&1; then
+            OUTPUT=$(hyprctl monitors -j 2>/dev/null | jq -r 'map(select(.focused==true))[0].name // empty' 2>/dev/null)
+        fi
+        [ -z "$OUTPUT" ] && OUTPUT=$(hyprctl activeworkspace 2>/dev/null | sed -n 's/.* on monitor \([^:]*\):.*/\1/p')
+    fi
+    if [ -n "$OUTPUT" ]; then
+        FLAGS+=(-o "$OUTPUT")
+    else
+        # Fallback for non-Hyprland compositors: only prompt (via slurp) when
+        # more than one output exists, so single-monitor setups are untouched.
+        MON_COUNT=1
+        command -v wlr-randr >/dev/null 2>&1 && MON_COUNT=$(wlr-randr 2>/dev/null | grep -cE '^[^[:space:]]')
+        if [ "${MON_COUNT:-1}" -gt 1 ] && command -v slurp >/dev/null 2>&1; then
+            GEOM=$(slurp -o)
+            [ -z "$GEOM" ] && exit 0
+            FLAGS+=(-g "$GEOM")
+        fi
+    fi
+fi
+
 if [ "$FORMAT" = "gif" ]; then
     MP4_FILE="$SAVE_DIR/recording_$(date +%Y%m%d_%H%M%S).mp4"
     FLAGS+=(-f "$MP4_FILE")

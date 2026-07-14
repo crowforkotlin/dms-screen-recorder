@@ -9,11 +9,11 @@ import qs.Widgets
 PluginComponent {
     id: root
     layerNamespacePlugin: "screen-recorder"
-    readonly property string scriptPath: Quickshell.env("HOME") + "/.config/DankMaterialShell/plugins/ScreenRecorder/record.sh"
+    readonly property string scriptPath: Qt.resolvedUrl("./record.sh").toString().replace(/^file:\/\//, "")
     readonly property string homeDir: Quickshell.env("HOME")
     property bool recordingActive: false
     property bool showSettings: false
-    property int langIndex: pluginData.langIndex !== undefined ? pluginData.langIndex : 0
+    property int langIndex: pluginData.langIndex !== undefined ? pluginData.langIndex : (Qt.locale().name.indexOf("zh") === 0 ? 0 : 1)
     property bool hideCursor: pluginData.hideCursor || false
     property bool recordAudio: pluginData.recordAudio || false
     property int codecIndex: pluginData.codecIndex !== undefined ? pluginData.codecIndex : 0
@@ -79,7 +79,11 @@ PluginComponent {
     verticalBarPill: Component { DankIcon { name: "screen_record"; size: root.iconSize; color: root.recordingActive ? Theme.error : Theme.widgetIconColor; anchors.horizontalCenter: parent.horizontalCenter } }
 
     popoutContent: Component { Item { id: popoutRoot; implicitHeight: popoutColumn.implicitHeight
-        PopoutComponent { id: popoutColumn; width: parent.width; headerText: root.showSettings ? root.t.settings : root.t.title
+        // PluginPopout injects the real close function into the content root's
+        // `closePopout` property, so it must be declared here (and forwarded to
+        // PopoutComponent) — otherwise popoutColumn.closePopout is null.
+        property var closePopout: null
+        PopoutComponent { id: popoutColumn; width: parent.width; closePopout: popoutRoot.closePopout; headerText: root.showSettings ? root.t.settings : root.t.title
 
         Item { width: parent.width; implicitHeight: (root.showSettings ? settingsCol : mainCol).implicitHeight + Theme.spacingXS
 
@@ -94,19 +98,19 @@ PluginComponent {
                 Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
                     DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "crop_free"; size: 16; color: Theme.surfaceText }
                     StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.area; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText } }
-                MouseArea { id: mArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { popoutColumn.closePopout(); root.startRecording("record-area"); } }
+                MouseArea { id: mArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.startRecording("record-area"); if (popoutColumn.closePopout) popoutColumn.closePopout(); } }
             }
             StyledRect { width: parent.width; height: 32; radius: Theme.cornerRadius; color: mScr.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
                     DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "desktop_windows"; size: 16; color: Theme.surfaceText }
                     StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.screen; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText } }
-                MouseArea { id: mScr; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { popoutColumn.closePopout(); root.startRecording("record-screen"); } }
+                MouseArea { id: mScr; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.startRecording("record-screen"); if (popoutColumn.closePopout) popoutColumn.closePopout(); } }
             }
             StyledRect { width: parent.width; height: root.recordingActive ? 32 : 0; visible: root.recordingActive; radius: Theme.cornerRadius; color: mStop.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
                     DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "stop"; size: 16; color: Theme.error }
                     StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.stop; font.pixelSize: Theme.fontSizeSmall; color: Theme.error; font.weight: Font.Bold } }
-                MouseArea { id: mStop; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { popoutColumn.closePopout(); root.stopRecording(); } }
+                MouseArea { id: mStop; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.stopRecording(); if (popoutColumn.closePopout) popoutColumn.closePopout(); } }
             }
         }
 
