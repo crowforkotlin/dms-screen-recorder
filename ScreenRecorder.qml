@@ -5,6 +5,7 @@ import qs.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -96,10 +97,10 @@ PluginComponent {
     function fullStatusLabel() { if (savePathIndex === -1) { var p = customPath; if (p.startsWith(homeDir)) p = "~" + p.slice(homeDir.length); return p; } return homeDir + "/" + savePathDirs[savePathIndex]; }
 
     horizontalBarPill: Component { Item { implicitWidth: root.iconSize; implicitHeight: root.iconSize
-        DankIcon { anchors.centerIn: parent; name: "screen_record"; size: root.iconSize; color: root.recordingActive ? Theme.error : Theme.widgetIconColor }
+        DIcon { anchors.centerIn: parent; name: "screen_record"; size: root.iconSize; color: root.recordingActive ? Theme.error : Theme.widgetIconColor }
         Rectangle { width: 6; height: 6; radius: 3; color: Theme.error; anchors.right: parent.right; anchors.top: parent.top; anchors.rightMargin: -1; anchors.topMargin: -1; visible: root.recordingActive }
     }}
-    verticalBarPill: Component { DankIcon { name: "screen_record"; size: root.iconSize; color: root.recordingActive ? Theme.error : Theme.widgetIconColor; anchors.horizontalCenter: parent.horizontalCenter } }
+    verticalBarPill: Component { DIcon { name: "screen_record"; size: root.iconSize; color: root.recordingActive ? Theme.error : Theme.widgetIconColor; anchors.horizontalCenter: parent.horizontalCenter } }
 
     popoutContent: Component { Item { id: popoutRoot; implicitHeight: popoutColumn.implicitHeight; property var closePopout: null; property var parentPopout: null
         PopoutComponent { id: popoutColumn; width: parent.width; headerText: root.showSettings ? root.t.settings : root.t.title
@@ -109,25 +110,25 @@ PluginComponent {
         Column { id: mainCol; width: parent.width; spacing: 1; visible: !root.showSettings
             StyledRect { width: parent.width; height: 32; radius: Theme.cornerRadius; color: mSet.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                    DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "settings"; size: 16; color: Theme.surfaceText }
+                    DIcon { anchors.verticalCenter: parent.verticalCenter; name: "settings"; size: 16; color: Theme.surfaceText }
                     StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.settings; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText } }
                 MouseArea { id: mSet; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showSettings = true }
             }
             StyledRect { width: parent.width; height: 32; radius: Theme.cornerRadius; color: mArea.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                    DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "crop_free"; size: 16; color: Theme.surfaceText }
+                    DIcon { anchors.verticalCenter: parent.verticalCenter; name: "crop_free"; size: 16; color: Theme.surfaceText }
                     StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.area; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText } }
                 MouseArea { id: mArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { popoutRoot.closePopout(); root.startRecording("record-area"); } }
             }
             StyledRect { width: parent.width; height: 32; radius: Theme.cornerRadius; color: mScr.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                    DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "desktop_windows"; size: 16; color: Theme.surfaceText }
+                    DIcon { anchors.verticalCenter: parent.verticalCenter; name: "desktop_windows"; size: 16; color: Theme.surfaceText }
                     StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.screen; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText } }
                 MouseArea { id: mScr; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { popoutRoot.closePopout(); root.startRecording("record-screen"); } }
             }
             StyledRect { width: parent.width; height: root.recordingActive ? 32 : 0; visible: root.recordingActive; radius: Theme.cornerRadius; color: mStop.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                    DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "stop"; size: 16; color: Theme.error }
+                    DIcon { anchors.verticalCenter: parent.verticalCenter; name: "stop"; size: 16; color: Theme.error }
                     StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.stop; font.pixelSize: Theme.fontSizeSmall; color: Theme.error; font.weight: Font.Bold } }
                 MouseArea { id: mStop; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { popoutRoot.closePopout(); root.stopRecording(); } }
             }
@@ -138,7 +139,7 @@ PluginComponent {
             StyledRect { width: parent.width; implicitHeight: 40; radius: 6; color: sBack.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Column { anchors.left: parent.left; anchors.leftMargin: Theme.spacingXS; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; spacing: 4
                     Row { spacing: Theme.spacingXS
-                        DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "arrow_back"; size: 16; color: Theme.surfaceText }
+                        DIcon { anchors.verticalCenter: parent.verticalCenter; name: "arrow_back"; size: 16; color: Theme.surfaceText }
                         StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.back; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                     }
                 }
@@ -149,7 +150,7 @@ PluginComponent {
             StyledRect { width: parent.width; implicitHeight: 40; radius: 6; color: sLang.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Column { anchors.left: parent.left; anchors.leftMargin: Theme.spacingXS; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; spacing: 4
                     Row { spacing: Theme.spacingXS
-                        DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "language"; size: 16; color: Theme.surfaceText }
+                        DIcon { anchors.verticalCenter: parent.verticalCenter; name: "language"; size: 16; color: Theme.surfaceText }
                         StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.language; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                     }
                     StyledText { text: root.isZh ? root.t.zh : root.t.en; font.pixelSize: Theme.fontSizeSmall; color: Theme.primary; font.weight: Font.Bold; maximumLineCount: 1; elide: Text.ElideRight }
@@ -161,7 +162,7 @@ PluginComponent {
             StyledRect { width: parent.width; implicitHeight: 40; radius: 6; color: sCodec.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Column { anchors.left: parent.left; anchors.leftMargin: Theme.spacingXS; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; spacing: 4
                     Row { spacing: Theme.spacingXS
-                        DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "movie"; size: 16; color: Theme.surfaceText }
+                        DIcon { anchors.verticalCenter: parent.verticalCenter; name: "movie"; size: 16; color: Theme.surfaceText }
                         StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.codec + " (" + root.codecs[root.codecIndex] + ")"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText; maximumLineCount: 1; elide: Text.ElideRight }
                     }
                     StyledText { text: root.isZh ? root.codecDesc_zh[root.codecIndex] : root.codecDesc_en[root.codecIndex]; font.pixelSize: Theme.fontSizeSmall; color: Theme.primary; font.weight: Font.Bold; maximumLineCount: 1; elide: Text.ElideRight }
@@ -173,7 +174,7 @@ PluginComponent {
             StyledRect { width: parent.width; implicitHeight: 40; radius: 6; color: sQual.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Column { anchors.left: parent.left; anchors.leftMargin: Theme.spacingXS; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; spacing: 4
                     Row { spacing: Theme.spacingXS
-                        DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "auto_awesome"; size: 16; color: Theme.surfaceText }
+                        DIcon { anchors.verticalCenter: parent.verticalCenter; name: "auto_awesome"; size: 16; color: Theme.surfaceText }
                         StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.quality + " (" + root.qualities[root.qualityIndex].charAt(0).toUpperCase() + root.qualities[root.qualityIndex].slice(1) + ")"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText; maximumLineCount: 1; elide: Text.ElideRight }
                     }
                     StyledText { text: root.isZh ? root.qualityDesc_zh[root.qualityIndex] : root.qualityDesc_en[root.qualityIndex]; font.pixelSize: Theme.fontSizeSmall; color: Theme.primary; font.weight: Font.Bold; maximumLineCount: 1; elide: Text.ElideRight }
@@ -185,7 +186,7 @@ PluginComponent {
             StyledRect { width: parent.width; implicitHeight: 40; radius: 6; color: sFmt.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Column { anchors.left: parent.left; anchors.leftMargin: Theme.spacingXS; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; spacing: 4
                     Row { spacing: Theme.spacingXS
-                        DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "video_file"; size: 16; color: Theme.surfaceText }
+                        DIcon { anchors.verticalCenter: parent.verticalCenter; name: "video_file"; size: 16; color: Theme.surfaceText }
                         StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.format; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                     }
                     StyledText { text: "." + root.formats[root.formatIndex]; font.pixelSize: Theme.fontSizeSmall; color: Theme.primary; font.weight: Font.Bold; maximumLineCount: 1; elide: Text.ElideRight }
@@ -197,14 +198,14 @@ PluginComponent {
             StyledRect { width: parent.width; implicitHeight: 40; radius: 6; color: sFps.containsMouse ? Theme.surfaceContainerHighest : "transparent"; clip: true
                 Column { anchors.left: parent.left; anchors.leftMargin: Theme.spacingXS; anchors.right: editFps.left; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; spacing: 4
                     Row { spacing: Theme.spacingXS
-                        DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "videocam"; size: 16; color: Theme.surfaceText }
+                        DIcon { anchors.verticalCenter: parent.verticalCenter; name: "videocam"; size: 16; color: Theme.surfaceText }
                         StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.framerate; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                     }
                     StyledText { text: root.fpsLabel(); font.pixelSize: Theme.fontSizeSmall; color: Theme.primary; font.weight: Font.Bold; maximumLineCount: 1; elide: Text.ElideRight }
                 }
                 Item { id: editFps; width: 24; height: 24; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; z: 2
                     Rectangle { anchors.fill: parent; radius: 4; color: editFpsMa.pressed ? Theme.surfacePressed : (editFpsMa.containsMouse ? Theme.surfaceContainerHighest : "transparent") }
-                    DankIcon { anchors.centerIn: parent; name: "edit"; size: 14; color: (root.framerateIndex === -1) ? Theme.primary : Theme.surfaceVariantText }
+                    DIcon { anchors.centerIn: parent; name: "edit"; size: 14; color: (root.framerateIndex === -1) ? Theme.primary : Theme.surfaceVariantText }
                     MouseArea { id: editFpsMa; anchors.fill: parent; anchors.margins: -2; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openZenityFps() }
                 }
                 MouseArea { id: sFps; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; z: 1; onClicked: { root.framerateIndex = (root.framerateIndex + 1) % root.framerates.length; root.save("framerateIndex", root.framerateIndex); } }
@@ -214,14 +215,14 @@ PluginComponent {
             StyledRect { width: parent.width; implicitHeight: 40; radius: 6; color: sRes.containsMouse ? Theme.surfaceContainerHighest : "transparent"; clip: true
                 Column { anchors.left: parent.left; anchors.leftMargin: Theme.spacingXS; anchors.right: editRes.left; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; spacing: 4
                     Row { spacing: Theme.spacingXS
-                        DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "aspect_ratio"; size: 16; color: Theme.surfaceText }
+                        DIcon { anchors.verticalCenter: parent.verticalCenter; name: "aspect_ratio"; size: 16; color: Theme.surfaceText }
                         StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.resolution; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                     }
                     StyledText { text: root.resLabel(); font.pixelSize: Theme.fontSizeSmall; color: Theme.primary; font.weight: Font.Bold; maximumLineCount: 1; elide: Text.ElideRight }
                 }
                 Item { id: editRes; width: 24; height: 24; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; z: 2
                     Rectangle { anchors.fill: parent; radius: 4; color: editResMa.pressed ? Theme.surfacePressed : (editResMa.containsMouse ? Theme.surfaceContainerHighest : "transparent") }
-                    DankIcon { anchors.centerIn: parent; name: "edit"; size: 14; color: (root.resolutionIndex === -1) ? Theme.primary : Theme.surfaceVariantText }
+                    DIcon { anchors.centerIn: parent; name: "edit"; size: 14; color: (root.resolutionIndex === -1) ? Theme.primary : Theme.surfaceVariantText }
                     MouseArea { id: editResMa; anchors.fill: parent; anchors.margins: -2; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openZenityRes() }
                 }
                 MouseArea { id: sRes; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; z: 1; onClicked: { root.resolutionIndex = (root.resolutionIndex + 1) % root.resolutions.length; root.save("resolutionIndex", root.resolutionIndex); } }
@@ -231,7 +232,7 @@ PluginComponent {
             StyledRect { width: parent.width; implicitHeight: 40; radius: 6; color: sPath.containsMouse ? Theme.surfaceContainerHighest : "transparent"; clip: true
                 Column { anchors.left: parent.left; anchors.leftMargin: Theme.spacingXS; anchors.right: editPath.left; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; spacing: 4
                     Row { spacing: Theme.spacingXS
-                        DankIcon { anchors.verticalCenter: parent.verticalCenter; name: "folder"; size: 16; color: Theme.surfaceText }
+                        DIcon { anchors.verticalCenter: parent.verticalCenter; name: "folder"; size: 16; color: Theme.surfaceText }
                         StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.savePath; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText }
                     }
                     StyledText { id: pathValueText; text: root.pathLabel(); font.pixelSize: Theme.fontSizeSmall; color: Theme.primary; font.weight: Font.Bold; maximumLineCount: 1; elide: Text.ElideRight
@@ -253,7 +254,7 @@ PluginComponent {
                 }
                 Item { id: editPath; width: 24; height: 24; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; z: 2
                     Rectangle { anchors.fill: parent; radius: 4; color: editPathMa.pressed ? Theme.surfacePressed : (editPathMa.containsMouse ? Theme.surfaceContainerHighest : "transparent") }
-                    DankIcon { anchors.centerIn: parent; name: "edit"; size: 14; color: (root.savePathIndex === -1) ? Theme.primary : Theme.surfaceVariantText }
+                    DIcon { anchors.centerIn: parent; name: "edit"; size: 14; color: (root.savePathIndex === -1) ? Theme.primary : Theme.surfaceVariantText }
                     MouseArea { id: editPathMa; anchors.fill: parent; anchors.margins: -2; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openZenityPath() }
                 }
                 MouseArea { id: sPath; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; z: 1; onClicked: { root.savePathIndex = (root.savePathIndex + 1) % root.savePathDirs.length; root.save("savePathIndex", root.savePathIndex); } }
@@ -262,7 +263,7 @@ PluginComponent {
             // ── Record Audio ── (single row: icon + label + switch)
             StyledRect { width: parent.width; height: 32; radius: 6; color: sAudio.containsMouse ? Theme.surfaceContainerHighest : "transparent"
                 Row { anchors.fill: parent; anchors.leftMargin: Theme.spacingXS; spacing: Theme.spacingXS
-                    DankIcon { anchors.verticalCenter: parent.verticalCenter; name: root.recordAudio ? "mic" : "mic_off"; size: 16; color: root.recordAudio ? Theme.primary : Theme.surfaceText }
+                    DIcon { anchors.verticalCenter: parent.verticalCenter; name: root.recordAudio ? "mic" : "mic_off"; size: 16; color: root.recordAudio ? Theme.primary : Theme.surfaceText }
                     StyledText { anchors.verticalCenter: parent.verticalCenter; text: root.t.recordAudio; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceText } }
                 Rectangle { id: audioToggle; width: 32; height: 18; radius: 9; anchors.right: parent.right; anchors.rightMargin: Theme.spacingXS; anchors.verticalCenter: parent.verticalCenter; color: root.recordAudio ? Theme.primary : Theme.outlineVariant
                     Rectangle { width: 14; height: 14; radius: 7; color: Theme.surface; anchors.verticalCenter: parent.verticalCenter; x: root.recordAudio ? parent.width - width - 2 : 2; Behavior on x { NumberAnimation { duration: 150 } } }
