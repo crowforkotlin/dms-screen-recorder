@@ -24,12 +24,16 @@ Record screen or selected area using wf-recorder, with configurable codec, frame
 ## Requirements
 
 - wf-recorder
-- **slurp** — required for area recording (`pacman -S slurp`). Without it the plugin
-  falls back to `dms screenshot -g`; if neither is available area recording reports
-  an error instead of silently doing nothing.
+- **slurp** — required for area recording (`pacman -S slurp`). The widget refuses to
+  activate without it. When the script is run directly (keybinds), it falls back to
+  `dms screenshot -g`; if neither is available area recording reports an error
+  instead of silently doing nothing.
 - zenity (for custom value input dialogs)
 - ffmpeg (GIF conversion and the "recording ended early" check)
 - A Wayland compositor supported by wf-recorder (niri, hyprland, sway, etc.)
+
+The plugin's activation check refuses to enable it while `wf-recorder` or `slurp`
+is missing and names what to install; ffmpeg and zenity are optional.
 
 ## Troubleshooting
 
@@ -65,11 +69,13 @@ plugin's actual install directory.
 The plugin exposes no IPC start/stop function, so call the script directly. For niri:
 
 ```kdl
-Mod+Alt+F { spawn "bash" "~/.config/DankMaterialShell/plugins/screenRecorderX/record.sh" "record-screen" "libx264" "60" "medium" "0" "mp4" "native" "~/Videos"; }
+Mod+Alt+F { spawn "bash" "~/.config/DankMaterialShell/plugins/screenRecorderX/record.sh" "record-screen" "libx264" "60" "medium" "0" "mp4" "native"; }
 Mod+Alt+G { spawn "bash" "~/.config/DankMaterialShell/plugins/screenRecorderX/record.sh" "stop"; }
 ```
 
 Arguments are `<action> <codec> <fps> <quality> <audio 0|1> <format> <resolution> <save dir>`.
+Leave out the save dir to use `~/Videos`; niri spawns commands without a shell, so a
+literal `~/...` argument is not expanded.
 
 ## License
 

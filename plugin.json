@@ -2,13 +2,23 @@
   "id": "screenRecorderX",
   "name": "Screen Recorder X",
   "description": "Screen recording with wf-recorder (codec/framerate/audio/quality settings)",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "requires_dms": ">=2.0.0",
   "author": "crowforkotlin",
   "icon": "screen_record",
   "type": "widget",
+  "capabilities": [
+    "dankbar-widget"
+  ],
   "component": "./ScreenRecorder.qml",
   "settings": "./ScreenRecorderSettings.qml",
+  "startupCheck": "./StartupCheck.qml",
+  "dependencies": [
+    "wf-recorder",
+    "slurp",
+    "zenity",
+    "ffmpeg"
+  ],
   "permissions": [
     "process",
     "settings_read",

@@ -19,6 +19,7 @@ SAVE_DIR="${8:-$HOME/Videos}"
 
 STATE_DIR="${XDG_RUNTIME_DIR:-/tmp}"
 STATE_FILE="$STATE_DIR/dms-screen-recorder.state"
+PENDING_FILE="$STATE_DIR/dms-screen-recorder.pending"
 LOG_FILE="$STATE_DIR/dms-screen-recorder.log"
 
 notify() {
@@ -144,11 +145,20 @@ case "$ACTION" in
     stop) stop_recording ;;
     status)
         recorder_pid >/dev/null && exit 0
+        # 2: this script is still up but wf-recorder has not started yet (the
+        # user is selecting an area), so a start must not be treated as failed.
+        PEND_PID=$(cat "$PENDING_FILE" 2>/dev/null) || PEND_PID=""
+        [ -n "$PEND_PID" ] && kill -0 "$PEND_PID" 2>/dev/null && exit 2
         exit 1
         ;;
 esac
 
 [ "$ACTION" = "record-screen" ] || [ "$ACTION" = "record-area" ] || exit 1
+
+# Publish this shell's pid so `status` can tell "selecting area" (2) from
+# "failed to start" (1). The trap covers every exit path, including die().
+printf '%s\n' "$$" > "$PENDING_FILE" 2>/dev/null
+trap 'rm -f "$PENDING_FILE"' EXIT
 
 recorder_pid >/dev/null && die "A recording is already running."
 command -v wf-recorder >/dev/null 2>&1 || die "wf-recorder is not installed."
